@@ -1,0 +1,1 @@
+{"name":"echoaudit","version":"1.0.0","description":"Break your feed: see what X, TikTok and YouTube really say about any topic. Powered by Mindcase API.","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
