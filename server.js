@@ -119,6 +119,7 @@ const server = http.createServer(async (req, res) => {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EchoAudit — Break Your Feed</title>
+<script src="https://api.mindcase.co/badge.js" data-key="7f5b565c1ec8416eba91b45270026828" defer></script>
 <style>
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
 h1 { font-size: 2.25rem; margin-bottom: 0.25rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -177,13 +178,14 @@ footer { text-align: center; color: #64748b; margin-top: 3rem; font-size: 0.875r
   </div>
 </div>
 
-<footer>Powered by Mindcase API</footer>
+<footer>Powered by Mindcase API · Break the Feed badge counts completed audits (bot check + scrambled IP)</footer>
 
 <script>
 async function runAudit() {
   const q = document.getElementById('queryInput').value.trim();
   if (!q) return;
   
+  window.mindcase?.start();
   document.getElementById('loader').style.display = 'block';
   document.getElementById('results').style.display = 'none';
   document.getElementById('auditBtn').disabled = true;
@@ -252,6 +254,7 @@ async function runAudit() {
 
     const tweetText = encodeURIComponent('My echo chamber score for "' + q + '" is ' + data.echoScore + '/100 (' + data.sentiment.label + ') via EchoAudit. Break your feed!');
     document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + tweetText;
+    window.mindcase?.finish();
 
   } catch (err) {
     alert('Error: ' + err.message);
